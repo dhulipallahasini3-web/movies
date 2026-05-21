@@ -1,0 +1,137 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="design.css">
+    </head>
+    <body>
+        <div id="li">
+        <div id="la">
+            <input id="go" type="text"  name="movie"  value="" placeholder="Please enter your favourite movie"/>
+            <button id="ko" onclick="searching()"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+  <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+</svg></button>
+        </div>
+        <div id="ll">
+           <div id="ii"></div>
+           <div id="el"></div>
+        </div>
+         <div id="ff"></div>
+        </div>
+        <script>
+            var c=document.getElementById("go");
+            console.log(c.value);
+            var m=document.getElementById("ll");
+            var g=document.getElementById("ii");
+            var f=document.getElementById("el");
+             var na=document.getElementById("ff");
+            function searching(){
+                g.innerHTML="";
+                na.innerHTML="";
+                fetch("http://localhost:3000/movies").
+                then(res=>res.json()).
+                then(data=>{console.log(data);
+                    data.forEach(function(movie){
+                     if(movie.title.toLowerCase().includes(c.value.toLowerCase())){
+                         var b=document.createElement("h1");
+                         b.innerText=movie.title;
+                         b.style.width="250px";
+                         b.style.backgroundColor="purple";
+                         b.style.color="lightblue";
+                         b.style.borderRadius="10px";
+                         b.style.marginBottom="10px";
+                         g.appendChild(b); 
+                         f.innerText="";
+                      var h=document.createElement("img");
+                      h.src=movie.image;
+                      h.style.height="400px";
+                      h.style.width="250px";
+                      g.appendChild(h);
+                var i=document.createElement("h3");
+                i.innerText=movie.genre;
+                i.style.border="3px solid lightblack";
+                var r=document.createElement("h3");
+                r.innerHTML=movie.rating+"/10&#11088;&#11088;&#11088;&#11088;&#11088;";
+                var y=document.createElement("h3");
+                y.innerText="year:"+movie.year;
+                var l=document.createElement("h3");
+                 l.innerText=movie.language;
+                 var d=document.createElement("h3");
+                 d.innerText="director:"+movie.director;
+                 var des=document.createElement("p");
+                 des.innerText=movie.description;
+                 f.style. color="white";
+                 f.style. borderRadius= "10px";
+                 f.style.border=" 3px solid purple";
+                 f.style.marginTop="20px";
+                 f.style.paddingBottom="70px";
+                 f.style.width="250px";
+                 f.style.height="360px";
+                 f.style.fontSize="20px";
+                 f.style.textAlign="center";
+                 f.appendChild(i);
+                  f.appendChild(r);
+                  f.appendChild(y);
+                     f.appendChild(l);  
+                      f.appendChild(d); 
+                      f.appendChild(des);
+                      m.style.display="flex";
+                      m.style.flexWrap="wrap";
+                      m.style.justifyContent="spaceAround";
+                      m.style.marginLeft="300px";
+                      m.style.paddingBottom="10px";
+                      m.style.marginBottom="2px";
+                      m.style.marginTop="10px";
+                      m.style.width="1000px";
+                    
+                    var si=document.createElement("div");
+                    si.style.border="3px solid purple";
+                    si.style.width="190px";
+                    var hi=document.createElement("img");
+                    hi.src=movie.cast[0].image1;
+                    hi.style.height="160px";
+                    hi.style.width="190px";
+                    var gi=document.createElement("h4");
+                    gi.innerText="Realname:"+movie.cast[0].realName;
+                    gi.style.color="white";
+                    var ai=document.createElement("h4");
+                    ai.innerText="moviename:"+movie.cast[0].movieName;
+                    ai.style.color="white";
+                    na.style.marginLeft="550px";
+                    na.style.display="flex";
+                    na.style.flexWrap="wrap";
+                    na.style.gap="10px";
+                    si.style.borderRadius="5px";
+                    si.appendChild(hi);
+                    si.appendChild(gi);
+                    si.appendChild(ai);
+
+
+                     var si1=document.createElement("div");
+                      si1.style.border="3px solid purple";
+                      si1.style.width="190px";
+                    var hi1=document.createElement("img");
+                    hi1.src=movie.cast[1].image2;
+                     hi1.style.height="160px";
+                    hi1.style.width="190px";
+                    var gi1=document.createElement("h4");
+                    gi1.innerText="Realname:"+movie.cast[1].realName;
+                    gi1.style.color="white";
+                    var ai1=document.createElement("h4");
+                    ai1.innerText="moviename:"+movie.cast[1].movieName;
+                    ai1.style.color="white";
+                    si1.style.borderRadius="5px";
+                    si1.appendChild(hi1);
+                    si1.appendChild(gi1);
+                    si1.appendChild(ai1);
+                    na.appendChild(si);
+                    na.appendChild(si1);
+                    
+                     }
+                    })
+                     
+                })
+            }
+            
+        </script>
+    </body>
+</html>
+           
